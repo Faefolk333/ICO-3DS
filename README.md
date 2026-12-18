@@ -1,4 +1,4 @@
-# ICO for New Nintendo 3DS (unofficial port) - 0.9.0
+# ICO for New Nintendo 3DS (unofficial port) - 1.0
 
 An unofficial native port of ICO (PlayStation 2) to the **New Nintendo 3DS**.
 **No game data is included.** You need an image of your own ICO disc.
