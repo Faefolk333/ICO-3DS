@@ -1,0 +1,50 @@
+ICO 3DS Port - Binary Distribution License, version 1.0
+
+Copyright (c) 2026 Faefolk333
+
+This license covers the compiled program files of the ICO 3DS port
+(ico-<version>.cia, ico.3dsx) and the documentation published with them
+(together "the Software"). It does NOT cover the game ICO itself: its data,
+disc image, audio, images, models, text, name, characters or trademarks, which
+belong to Sony Interactive Entertainment Inc. and their other right holders.
+The Software contains no game data; every player must supply an image of their
+own legally obtained disc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the Software, to use, copy and redistribute the Software, and to modify it
+(for example by patching the program files) and redistribute modified
+versions, provided that ALL of the following conditions are met:
+
+1. Attribution. Every redistribution, modified or not, must give visible
+   credit to the original work as
+
+       "ICO 3DS port by Faefolk333" - https://github.com/Faefolk333/ICO-3DS
+
+   on the download page or in the release notes or README that accompany it,
+   and wherever the Software is presented (video, article, store page, etc.).
+
+2. Modified versions. A modified version must be clearly marked as modified
+   (for example by a different name or version), must state that it is based
+   on the ICO 3DS port by Faefolk333 together with the link above, and must not
+   be presented as the original or as endorsed by the original author.
+
+3. Notices. This LICENSE.txt and THIRD_PARTY_NOTICES.txt must be included,
+   unchanged, with every copy of the Software, modified or not.
+
+4. No game data. A redistribution must not include ICO game data, disc
+   images, or files extracted from them.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The Software includes third-party components that remain under their own
+licenses, listed with their notices in THIRD_PARTY_NOTICES.txt. Nothing in
+this license restricts the rights those licenses grant for their components.
+
+This project is not affiliated with, endorsed or sponsored by Sony Interactive
+Entertainment, Team Ico or Nintendo.
