@@ -231,6 +231,12 @@ footer p{margin:18px auto 0;font-size:14px;color:var(--ink-3);max-width:44em}
   .hero .light{animation:none;opacity:.3}
 }
 </style>
+<style>
+.fbi-qr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}
+.fbi-qr img{width:156px;height:156px;display:block;background:white}
+.fbi-qr p{margin:0;max-width:22ch}
+.iso-required{padding:12px 14px;border:1px solid currentColor;border-radius:6px;margin:12px 0}
+</style>
 </head>
 <body>
 
@@ -400,8 +406,13 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
         <h3 style="font-size:30px;font-weight:400">Version 1.0</h3>
         <p>Tested on a physical New Nintendo 3DS and in Azahar.</p>
         <p class="small">New Nintendo 3DS / New 2DS XL with custom firmware.</p>
+        <p class="iso-required"><strong>Game data required.</strong> The CIA contains only the port. Put an ISO from your own PAL copy of ICO at <code>sd:/3ds/ico/ICO.iso</code> before launching.</p>
         <div class="btns">
           <a class="btn primary" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.0/ico-1.0.cia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>CIA</b><small>install to the HOME menu</small></span></a>
+          <div class="fbi-qr">
+            <img src="assets/ico-1.0-fbi-qr.png" width="156" height="156" alt="FBI installation QR code for ico-1.0.cia">
+            <p><strong>Install via FBI</strong><br>Open FBI on your New 3DS and choose <strong>Remote Install → Scan QR Code</strong>. Scan the code and confirm.</p>
+          </div>
           <a class="btn" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.0/ico-1.0.3dsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>3DSX</b><small>for the Homebrew Launcher</small></span></a>
           <a class="btn" href="https://github.com/faefolk333/ICO-3DS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><b>Source</b><small>on GitHub</small></span></a>
         </div>
