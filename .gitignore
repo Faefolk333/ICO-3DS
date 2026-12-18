@@ -1,0 +1,14 @@
+# Never commit game data
+*.iso
+*.ISO
+*.bin
+*.img
+*.cso
+*.chd
+# Build outputs go to GitHub Releases, not the repo
+*.cia
+*.3dsx
+*.smdh
+Thumbs.db
+desktop.ini
+.DS_Store
