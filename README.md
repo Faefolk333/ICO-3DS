@@ -25,7 +25,7 @@ Both the CIA and the 3DSX read the ISO from this same place.
 
 ## Installation
 
-Unpack `ico-0.9.0-sd.zip` to the root of the SD card. It creates:
+Unpack `ico-1.0-sd.zip` to the root of the SD card. It creates:
 
 ```
 sd:/3ds/ico/ico.3dsx                     the program for the Homebrew Launcher
@@ -33,18 +33,18 @@ sd:/3ds/ico/PUT_ICO.iso_HERE.txt          reminder - put your ICO.iso next to it
 sd:/3ds/ico/README.md                     this file
 sd:/3ds/ico/LICENSE.txt
 sd:/3ds/ico/THIRD_PARTY_NOTICES.txt
-sd:/cias/ico-0.9.0.cia              the HOME Menu version
+sd:/cias/ico-1.0.cia              the HOME Menu version
 ```
 
 Then use **one** of the two ways to start it:
 
-- **HOME Menu (CIA):** install `sd:/cias/ico-0.9.0.cia` with FBI
-  (`SD` -> `cias` -> `ico-0.9.0.cia` -> `Install CIA`). ICO then appears on the HOME Menu.
+- **HOME Menu (CIA):** install `sd:/cias/ico-1.0.cia` with FBI
+  (`SD` -> `cias` -> `ico-1.0.cia` -> `Install CIA`). ICO then appears on the HOME Menu.
   Installing a newer version later replaces the old one; your saves stay.
 - **Homebrew Launcher (3DSX):** open the Homebrew Launcher and start `ico`.
 
 Finally copy your `ICO.iso` to `sd:/3ds/ico/ICO.iso` and start the game.
-You can delete `sd:/cias/ico-0.9.0.cia` after installing it.
+You can delete `sd:/cias/ico-1.0.cia` after installing it.
 
 ## Files the game writes
 
