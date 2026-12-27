@@ -163,6 +163,38 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.8em;background:rgba(
 .vid figcaption i{font-family:var(--serif);font-weight:400;letter-spacing:0;text-transform:none;font-size:14px;color:var(--ink-3)}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+/* new in this version */
+.news{display:grid;gap:44px;margin-top:44px}
+.new{display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,4vw,54px);align-items:center}
+.new:nth-child(even){grid-template-columns:2fr 3fr}
+.new:nth-child(even) .shot{order:2}
+.shot{padding:10px;border:1px solid var(--line);background:rgba(247,244,239,.7)}
+.shot img{width:100%;height:auto}
+.shot.console{position:relative;max-width:480px;width:100%;justify-self:center;padding:0;border:0;background:none}
+.shot.console>img{filter:drop-shadow(0 14px 22px rgba(39,50,47,.28))}
+.lcd{position:absolute;overflow:hidden;display:none}
+.upper{left:17.228%;top:8.209%;width:65.545%;height:36.642%}
+.lower{left:23.798%;top:55.896%;width:52.404%;height:36.642%}
+.shot .lcd img{position:absolute;left:0;top:0;width:100%;max-width:none;height:200%;opacity:0}
+.shot .lower img{left:-12.5%;top:-100%;width:125%}
+.shot .lcd img.was{opacity:1;z-index:1}
+.shot .lcd img.on{opacity:1;z-index:2;transition:opacity .9s ease}
+.say{display:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.say p{grid-area:1/1;visibility:hidden;opacity:0}
+.say p.on{visibility:visible;opacity:1;transition:opacity .9s ease}
+.say b{display:block;font-family:var(--display);font-size:22px;font-weight:600;line-height:1.3;color:var(--ink)}
+.ctl{display:none;align-items:center;gap:8px;margin-top:16px}
+.ctl button{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:rgba(247,244,239,.7);color:var(--ink);font:500 17px var(--serif);cursor:pointer}
+.ctl button:hover{border-color:var(--gold)}
+.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ctl .play{min-width:78px}
+.ctl .num{margin-left:6px;font-size:15px;color:var(--ink-2)}
+#menus.live .lcd{display:block}#menus.live .say{display:grid}#menus.live .ctl{display:flex}
+@media(prefers-reduced-motion:reduce){.shot .lcd img.on,.say p.on{transition:none}}
+.new h3{font-size:30px;font-weight:500}
+.new p{color:var(--ink-2)}
+@media(max-width:820px){.new,.new:nth-child(even){grid-template-columns:1fr;gap:16px}.new:nth-child(even) .shot{order:0}}
+
 /* install */
 .install{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
 .steps{list-style:none;counter-reset:s}
@@ -214,6 +246,8 @@ footer p{margin:18px auto 0;font-size:14px;color:var(--ink-3);max-width:44em}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
+/* the watercolor washes hang over the edge: without this a phone shows the page zoomed out */
+@media(max-width:1200px){section{overflow-x:clip}}
 @media(max-width:900px){.rail{display:none}}
 @media(max-width:620px){
   nav.top{top:10px;padding:4px 6px}nav.top::before,nav.top::after{display:none}
@@ -250,7 +284,7 @@ footer p{margin:18px auto 0;font-size:14px;color:var(--ink-3);max-width:44em}
 <div class="rail" aria-hidden="true">
   <i></i>
   <div class="dots">
-    <a href="#top" class="on"></a><a href="#about"></a><a href="#watch"></a><a href="#install"></a><a href="#faq"></a>
+    <a href="#top" class="on"></a><a href="#about"></a><a href="#new"></a><a href="#watch"></a><a href="#install"></a><a href="#faq"></a>
   </div>
   <b>ICO</b>
   <i></i>
@@ -332,7 +366,7 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
   <div class="btns rv d2">
     <a class="btn primary" href="#install">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>
-      <span><b>Download</b><small>version 1.0</small></span>
+      <span><b>Download</b><small>version 1.1</small></span>
     </a>
     <a class="btn" href="#watch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
@@ -350,13 +384,13 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
       <div>
         <div class="kicker rv">The port</div>
         <h2 class="rv d1">A castle,<br><em>in your pocket.</em></h2>
-        <p class="lede rv d2">The original game, running on a New Nintendo 3DS from a disc image you dump yourself. Nothing from the game ships with it.</p>
+        <p class="lede rv d2">The original game, running on a New Nintendo 3DS from a disc image you dump yourself. The game itself is not included.</p>
       </div>
       <div class="rv d2">
         <p class="muted">The project grew out of the community PC port and was rebuilt for the 3DS: the PS2's graphics, vector and sound units are recreated on top of libctru and citro3d, with the heaviest work moved onto the console's GPU.</p>
         <div class="facts">
-          <div><b>1.0</b><span>Public release</span></div>
-          <div><b>20–30</b><span>FPS, by area</span></div>
+          <div><b>1.1</b><span>Public release</span></div>
+          <div><b>~30</b><span>FPS, about 20 in heavy areas</span></div>
           <div><b>New 3DS</b><span>Required</span></div>
           <div><b>CIA · 3DSX</b><span>Formats</span></div>
         </div>
@@ -366,10 +400,42 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
       <ul class="feats">
         <li class="rv"><h3>The whole journey</h3><p>Intro, cutscenes and every area, from a new game to the end.</p></li>
         <li class="rv d1"><h3>Saving</h3><p>Save on the stone benches, as on the original. Saves live on the SD card.</p></li>
-        <li class="rv d2"><h3>Sound &amp; music</h3><p>Ambience and music are decoded on the 3DS itself.</p></li>
-        <li class="rv"><h3>HOME menu banner</h3><p>The CIA build has its own animated banner and jingle.</p></li>
+        <li class="rv d2"><h3>Sound &amp; music</h3><p>Ambience and music are decoded on the 3DS itself, with the echo of the original.</p></li>
+<li class="rv"><h3>HOME menu banner</h3><p>The CIA build has its own animated banner and jingle.</p></li>
         <li class="rv d1"><h3>New 3DS controls</h3><p>C-stick camera and ZL / ZR, mapped for comfortable play.</p></li>
         <li class="rv d2"><h3>Still climbing</h3><p>Heavier rooms get faster with each release.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- New in 1.1. Pictures are in assets/news. -->
+  <section id="new">
+    <div class="wash slate" style="width:640px;height:640px;left:-220px;top:60px;opacity:.35"></div>
+    <div class="col">
+      <div class="kicker rv">What’s new</div>
+      <h2 class="rv d1">The mist <em>returns.</em></h2>
+      <p class="lede rv d2">Version 1.1 comes closer to the look and sound of the original.</p>
+      <div class="news">
+        <figure class="new rv">
+          <div class="shot"><img src="assets/news/glow.webp" alt="Riders on the way to the arch in the forest, light glowing between the trees" width="800" height="358" loading="lazy"></div>
+          <figcaption><h3>The glow is back</h3><p>The sun breaks through the leaves of the forest again, as it does in the original. Version 1.0 did not draw this light.</p></figcaption>
+        </figure>
+        <figure class="new rv">
+          <div class="shot"><img src="assets/news/mist.webp" alt="Ico, the Queen and Yorda in front of the castle wall in the mist" width="800" height="358" loading="lazy"></div>
+          <figcaption><h3>The mist is back</h3><p>The castle fades into the distance again, and the brightness of the picture no longer jumps, for example on the bridge.</p></figcaption>
+        </figure>
+        <figure class="new rv" id="menus">
+          <div class="shot console"><img src="assets/news/menu.webp" alt="A New Nintendo 3DS XL with the title screen above and the new menu on the bottom screen" width="1000" height="1074" loading="lazy"><div class="lcd upper" aria-hidden="true"><img src="assets/news/menu-1.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-2.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-3.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-4.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-5.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-6.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-7.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-8.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-9.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-10.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-11.webp" alt="" width="800" height="960" loading="lazy"></div><div class="lcd lower" aria-hidden="true"><img src="assets/news/menu-1.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-2.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-3.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-4.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-5.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-6.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-7.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-8.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-9.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-10.webp" alt="" width="800" height="960" loading="lazy"><img src="assets/news/menu-11.webp" alt="" width="800" height="960" loading="lazy"></div></div>
+          <figcaption><h3>Menus on the bottom screen</h3><p>Pause and options have moved below. Use touch or buttons.</p><div class="say"><p><b>Title screen</b>The castle above, the menu below.</p><p><b>Continue</b>Once you have a save, Continue comes first.</p><p><b>Five languages</b>English, French, German, Italian and Spanish.</p><p><b>In your language</b>The menu changes with the language you pick.</p><p><b>Options</b>Everything you can set, on one page.</p><p><b>Controls</b>All the buttons at a glance, with Nintendo 3DS signs.</p><p><b>Paused</b>The game dims above while you choose below.</p><p><b>Sound</b>Stereo or mono, even in the middle of the game.</p><p><b>Brightness</b>Five steps for the picture of the game.</p><p><b>Yorda’s hand</b>Hold R to keep her hand, or just tap it.</p><p><b>Skip a scene</b>Skip appears below where the original allows it.</p></div><div class="ctl"><button type="button" class="prev" aria-label="Previous menu">‹</button><button type="button" class="play">Pause</button><button type="button" class="next" aria-label="Next menu">›</button><span class="num">1 / 11</span></div></figcaption>
+        </figure>
+      </div>
+      <ul class="feats">
+        <li class="rv"><h3>True widescreen</h3><p>You see more of the scene in 5:3, and the picture is no longer stretched.</p></li>
+        <li class="rv d1"><h3>Smoother</h3><p>On our console, the area after the first bridge went from about 27 to 30 FPS and the heavy view of the trees at the sluice from about 19 to 22. The trolley level still stutters.</p></li>
+        <li class="rv d2"><h3>More of the original</h3><p>Lightning, weapon trails, the eye trails of the shadow creatures and water dripping off Ico.</p></li>
+        <li class="rv"><h3>Easier to read</h3><p>Subtitles and menus have larger lettering, and prompts show the signs of the Nintendo 3DS buttons.</p></li>
+        <li class="rv d1"><h3>Fuller sound</h3><p>The echo of the castle is back, and Ico’s calls to Yorda no longer get lost.</p></li>
+        <li class="rv d2"><h3>Scenes and movies</h3><p>Skip cutscenes where the original allows it. Leave the title screen alone and its movie plays.</p></li>
       </ul>
     </div>
   </section>
@@ -403,18 +469,18 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
       </div>
       <div class="dl rv d2">
         <div class="kicker">Download</div>
-        <h3 style="font-size:30px;font-weight:400">Version 1.0</h3>
+        <h3 style="font-size:30px;font-weight:400">Version 1.1</h3>
         <p>Tested on a physical New Nintendo 3DS and in Azahar.</p>
         <p class="small">New Nintendo 3DS / New 2DS XL with custom firmware.</p>
         <p class="iso-required"><strong>Game data required.</strong> The CIA contains only the port. Put an ISO from your own PAL copy of ICO at <code>sd:/3ds/ico/ICO.iso</code> before launching.</p>
         <div class="btns">
-          <a class="btn primary" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.0/ico-1.0.cia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>CIA</b><small>install to the HOME menu</small></span></a>
+          <a class="btn primary" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.1/ico-1.1.cia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>CIA</b><small>install to the HOME menu</small></span></a>
           <div class="fbi-qr">
-            <img src="assets/ico-1.0-fbi-qr.png" width="156" height="156" alt="FBI installation QR code for ico-1.0.cia">
+            <img src="assets/ico-1.1-fbi-qr.png" width="156" height="156" alt="FBI installation QR code for ico-1.1.cia">
             <p><strong>Install via FBI</strong><br>Open FBI on your New 3DS and choose <strong>Remote Install → Scan QR Code</strong>. Scan the code and confirm.</p>
           </div>
-          <a class="btn" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.0/ico-1.0.3dsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>3DSX</b><small>for the Homebrew Launcher</small></span></a>
-          <a class="btn" href="https://github.com/faefolk333/ICO-3DS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><b>Source</b><small>on GitHub</small></span></a>
+          <a class="btn" href="https://github.com/Faefolk333/ICO-3DS/releases/download/v1.1/ico-1.1.3dsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span><b>3DSX</b><small>for the Homebrew Launcher</small></span></a>
+          <a class="btn" href="https://github.com/faefolk333/ICO-3DS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span><b>Project</b><small>on GitHub</small></span></a>
         </div>
       </div>
     </div>
@@ -429,7 +495,9 @@ c25 3 48 7 51 7 4 1 9 -4 12 -10z m97 -73 c16 -19 35 -19 54 1 36 36 75 -9 40
       <div class="rv d2">
         <details open><summary>Does it work on an original 3DS or 2DS?</summary><p>No. The port needs the extra CPU cores and memory of the New 3DS / New 2DS XL.</p></details>
         <details><summary>Where do I get the game?</summary><p>From your own disc. This project never distributes or links to game data.</p></details>
-        <details><summary>Will it get faster?</summary><p>Yes, that is the main focus of the next releases. Some heavier areas still run near 20 FPS.</p></details>
+        <details><summary>Will it get faster?</summary><p>Yes, that is the main focus of the next releases. Some heavier areas still run near 20 FPS, and the level with the trolley stutters when you ride fast.</p></details>
+<details><summary>What should I avoid?</summary><p>Do not open the Luma3DS Rosalina menu while the game runs. The console can freeze and you lose progress since your last save.</p></details>
+<details><summary>How do I update from 1.0?</summary><p>Install the new CIA over the old one, or replace the 3DSX. Your saves stay.</p></details>
         <details><summary>Can I report a bug?</summary><p>Please <a href="https://github.com/faefolk333/ICO-3DS/issues">open an issue on GitHub</a> with your console model, build version and where it happened.</p></details>
       </div>
     </div>
@@ -557,12 +625,31 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* active section in nav + rail */
 const links=[...document.querySelectorAll('nav.top a, .rail .dots a')];
-const secs=['top','about','watch','install','faq'].map(id=>document.getElementById(id));
+const secs=['top','about','new','watch','install','faq'].map(id=>document.getElementById(id));
 const so=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
-  const id=e.target.id, navId = id==='watch' ? 'about' : id;
+  const id=e.target.id, navId = id==='watch'||id==='new' ? 'about' : id;
   links.forEach(a=>{ const h=a.getAttribute('href').slice(1); a.classList.toggle('on', a.closest('nav') ? h===navId : h===id); });
 }),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>s&&so.observe(s));
+
+/* the menus shown in the console: changes by itself while on screen, stops when someone steps by hand */
+const menus=document.getElementById('menus');
+if(menus){
+  const sets=[...menus.querySelectorAll('.lcd')].map(l=>[...l.children]), say=menus.querySelector('.say'), said=[...say.children];
+  const play=menus.querySelector('.play'), num=menus.querySelector('.num'), n=said.length;
+  let at=0, playing=!reduce, seen=false, timer=0;
+  const wait=()=>{ clearTimeout(timer); if(playing&&seen&&!document.hidden) timer=setTimeout(()=>go(at+1),5000); };
+  const go=i=>{ const old=at; at=(i+n)%n;
+    for(const s of sets) s.forEach((m,j)=>{ m.classList.toggle('was',j===old&&j!==at); m.classList.toggle('on',j===at); });
+    said.forEach((p,j)=>p.classList.toggle('on',j===at)); num.textContent=`${at+1} / ${n}`; wait(); };
+  const run=on=>{ playing=on; play.textContent=on?'Pause':'Play'; say.setAttribute('aria-live',on?'off':'polite'); wait(); };
+  menus.querySelector('.prev').addEventListener('click',()=>{ run(false); go(at-1); });
+  menus.querySelector('.next').addEventListener('click',()=>{ run(false); go(at+1); });
+  play.addEventListener('click',()=>run(!playing));
+  document.addEventListener('visibilitychange',wait);
+  new IntersectionObserver(e=>{ seen=e[0].isIntersecting; wait(); },{threshold:.4}).observe(menus.querySelector('.console'));
+  menus.classList.add('live'); go(0); run(playing);
+}
 
 /* YouTube loads only on click (privacy-enhanced mode) */
 document.querySelectorAll('.vid').forEach(v=>{

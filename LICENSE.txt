@@ -7,8 +7,10 @@ This license covers the compiled program files of the ICO 3DS port
 (together "the Software"). It does NOT cover the game ICO itself: its data,
 disc image, audio, images, models, text, name, characters or trademarks, which
 belong to Sony Interactive Entertainment Inc. and their other right holders.
-The Software contains no game data; every player must supply an image of their
-own legally obtained disc.
+The content of the game is not included; every player must supply an image of
+their own legally obtained disc. Only the HOME Menu banner and icon are based on
+the game: they are not covered by this license, and the rights in the game's
+characters and logo stay with their holders.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of the Software, to use, copy and redistribute the Software, and to modify it
@@ -31,8 +33,9 @@ versions, provided that ALL of the following conditions are met:
 3. Notices. This LICENSE.txt and THIRD_PARTY_NOTICES.txt must be included,
    unchanged, with every copy of the Software, modified or not.
 
-4. No game data. A redistribution must not include ICO game data, disc
-   images, or files extracted from them.
+4. No game data. Apart from the banner and icon that are part of the Software,
+   a redistribution must not include ICO game data, disc images, or files
+   extracted from them.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

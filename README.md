@@ -1,7 +1,8 @@
-# ICO for New Nintendo 3DS (unofficial port) - 1.0
+# ICO for New Nintendo 3DS (unofficial port) - 1.1
 
 An unofficial native port of ICO (PlayStation 2) to the **New Nintendo 3DS**.
-**No game data is included.** You need an image of your own ICO disc.
+**The game is not included.** You need an image of your own ICO disc; its models, pictures, sound, music
+and texts are read from there. Only the HOME Menu banner and icon are based on the game.
 
 ## What you need
 
@@ -25,7 +26,7 @@ Both the CIA and the 3DSX read the ISO from this same place.
 
 ## Installation
 
-Unpack `ico-1.0-sd.zip` to the root of the SD card. It creates:
+Unpack `ico-1.1-sd.zip` to the root of the SD card. It creates:
 
 ```
 sd:/3ds/ico/ico.3dsx                     the program for the Homebrew Launcher
@@ -33,18 +34,30 @@ sd:/3ds/ico/PUT_ICO.iso_HERE.txt          reminder - put your ICO.iso next to it
 sd:/3ds/ico/README.md                     this file
 sd:/3ds/ico/LICENSE.txt
 sd:/3ds/ico/THIRD_PARTY_NOTICES.txt
-sd:/cias/ico-1.0.cia              the HOME Menu version
+sd:/cias/ico-1.1.cia              the HOME Menu version
 ```
 
 Then use **one** of the two ways to start it:
 
-- **HOME Menu (CIA):** install `sd:/cias/ico-1.0.cia` with FBI
-  (`SD` -> `cias` -> `ico-1.0.cia` -> `Install CIA`). ICO then appears on the HOME Menu.
+- **HOME Menu (CIA):** install `sd:/cias/ico-1.1.cia` with FBI
+  (`SD` -> `cias` -> `ico-1.1.cia` -> `Install CIA`). ICO then appears on the HOME Menu.
   Installing a newer version later replaces the old one; your saves stay.
 - **Homebrew Launcher (3DSX):** open the Homebrew Launcher and start `ico`.
 
 Finally copy your `ICO.iso` to `sd:/3ds/ico/ICO.iso` and start the game.
-You can delete `sd:/cias/ico-1.0.cia` after installing it.
+You can delete `sd:/cias/ico-1.1.cia` after installing it.
+
+## Menu on the bottom screen
+
+Pause, resume and the other choices are on the bottom screen. Use the touch screen or the buttons.
+The HOME button works during the game.
+
+## Known issues
+
+- Do not open the Luma3DS Rosalina menu while ICO runs. The console can freeze and you lose progress since
+  your last save.
+- The level with the trolley still stutters when you ride fast.
+- Characters cast no shadows yet.
 
 ## Files the game writes
 
@@ -65,7 +78,8 @@ All in `sd:/3ds/ico/`: saves in `memcard/`, settings in `config.toml`, and a dia
 
 See `LICENSE.txt`. You may share and modify this release, but every redistribution and every
 modified version must credit **"ICO 3DS port by Faefolk333"** with a link to https://github.com/Faefolk333/ICO-3DS.
-Third-party components: `THIRD_PARTY_NOTICES.txt`.
+The game logic is built on **ico-pc**, the community decompilation and PC port of ICO: https://github.com/nathanialf/ico-pc
+Third-party components and their licences: `THIRD_PARTY_NOTICES.txt`.
 
 ICO is a trademark of Sony Interactive Entertainment. This project is not affiliated with,
 endorsed or sponsored by Sony Interactive Entertainment, Team Ico or Nintendo.
